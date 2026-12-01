@@ -50,15 +50,14 @@ All clients use the AWS SDK's `standard` retry mode.
 
 ## SQS Queue
 
-This package extends Laravel's `sqs` queue connector only to default its credentials to this package's cached
-credentials, which share one STS client on web identity (IRSA). Connections with `credentials`, or with both `key` and
-`secret`, are left as configured.
-
-The connector builds each queue's `SqsClient` through a container-bound factory, so tests can swap in a mock:
+This package extends Laravel's `sqs` queue connector only to build each queue's `SqsClient` through a container-bound
+factory, so tests can swap in a mock:
 
 ```php
 $this->app->instance(\EasyAws\Queue\SqsConnector::CLIENT_FACTORY, fn (array $config) => $mockSqsClient);
 ```
+
+To cache queue credentials, set `queue.connections.sqs.credential_cache` to `['enabled' => true, 'store' => '<store>']`.
 
 Laravel's SQS connector defaults both timeouts to 60 seconds. Set `queue.connections.sqs.http.connect_timeout` and
 `queue.connections.sqs.http.timeout` to change them.
