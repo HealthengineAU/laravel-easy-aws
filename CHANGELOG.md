@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v6.3.0] - 2026-12-02
+
+### Changed
+
+- Raised the minimum `aws/aws-sdk-php` version to 3.408.1, which fixes the web identity (IRSA) STS client leak
+  ([aws/aws-sdk-php#3425](https://github.com/aws/aws-sdk-php/pull/3425)), and removed this package's v6.1.0 workaround.
+  STS calls now use the SDK's default client settings instead of 5 second timeouts.
+- SQS queue connections no longer default to this package's cached credentials. To keep caching them, set
+  `queue.connections.sqs.credential_cache` to `['enabled' => true, 'store' => '<store>']`.
+
 ## [v6.2.0] - 2026-11-20
 
 ### Added
@@ -145,6 +155,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The configuration for the Laravel AWS SDK service provider is now passed to the AWS SDK credential provider. This
   fixes the issue of the STS client always using the `us-east-1` regional endpoint.
 
+[v6.3.0]: https://github.com/HealthengineAU/laravel-easy-aws/compare/v6.2.0...v6.3.0
 [v6.2.0]: https://github.com/HealthengineAU/laravel-easy-aws/compare/v6.1.0...v6.2.0
 [v6.1.0]: https://github.com/HealthengineAU/laravel-easy-aws/compare/v6.0.0...v6.1.0
 [v6.0.0]: https://github.com/HealthengineAU/laravel-easy-aws/compare/v5.1.0...v6.0.0
